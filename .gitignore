@@ -13,3 +13,8 @@ __pycache__/
 .env
 **/secrets.h
 **/wifi_secrets.py
+
+# Rover CAD: only the renders and STL parts are shared; keep the source and notes local
+rover_chassis/README.md
+rover_chassis/*.scad
+lidar_tilt_mount/*.scad
