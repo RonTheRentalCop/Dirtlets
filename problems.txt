@@ -146,3 +146,20 @@ https://youtube.com/shorts/Wu6IhokEVRA?si=jkql-ntD_Tvb9CZ4
 Why did I not think of doing suspension like this??
 https://www.youtube.com/watch?v=njKQLRMl8qk
 
+
+
+As of today November 30th, what do I still need to get this rover driving?
+- Drive system is still in pieces so it will still take a while to print those START network
+- There is no reason I cannot start doing the internals for the rover due to everything being finished.
+
+Goals by December 6th
+- Finish the internals of the rover
+- Finish wiring and prepair for drive system assmbilltr
+
+
+
+Questions to ask cluade:
+My rover is for off-road lunar/planetary navigation and I am using SLAM mapping to record areas. I am trying to make them collaborate on maps and work together. I am having trouble with the concept of 1) them actually working together and not going in the same direction 2) Them knowing where to go. For two I could use the measurements of the lidar cam at the base set 0* to get information on where exactly it is relative to the closest object and it would go travel in that direction. I have a downward facing 1d lidar to just make sure there is ground in the directions the rover travels.
+
+Answer:
+I need to implement frontier-based exploration with coordinated goal assignment
