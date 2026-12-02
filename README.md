@@ -4,6 +4,13 @@ Dirtlets are little robots that are being designed to be a proof of concept SWAR
 ## What are Dirtlets?
 Dirtlets are little robots designed to autonomously navigate, map, and record environmental conditions to collectively create a map of an area or multiple areas. They also use a leader election system based on a Health Score (HS) calculated from battery life, mobility, current location, and other metrics to determine which leader will transmit the gathered data back to the central computer.
 
+## Rover Spinning
+
+<video src="Photos/rover_spin.mp4" controls muted playsinline width="720">
+  Rover spinning demonstration.
+</video>
+
+If the video does not play inline, [watch it directly](Photos/rover_spin.mp4).
 
 ## Documentation
 
