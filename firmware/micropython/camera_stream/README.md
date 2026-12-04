@@ -1,9 +1,9 @@
 # Camera stream (ESP32-CAM, MicroPython)
 
-The AI Thinker ESP32-CAM streams video over Wi-Fi to the central computer. Drive commands go to the motor board separately (see the [motor controller README](../motor_controller/README.md)). This board only streams video.
+The AI Thinker ESP32-CAM streams video over Wi-Fi. The Mac runs the depth model ([Core/depth-nav](../../../Core/depth-nav/README.md)) and sends drive commands to the motor board. This board only streams video.
 
 ```
-ESP32-CAM ──MJPEG video over Wi-Fi──► central computer ──UDP "DRIVE d s"──► motor ESP32
+ESP32-CAM ──MJPEG video over Wi-Fi──► Mac (depth model + trained model) ──UDP "DRIVE d s"──► motor ESP32
 ```
 
 ## 1. Flash MicroPython with the camera driver (once)
@@ -41,15 +41,20 @@ Ready. Stream: http://192.168.1.60:81/stream  (or http://dirtlets-cam.local:81/s
 
 Open that address in a browser to check the picture.
 
-## 3. Drive the rover
+## 3. Drive from the Mac
 
-Watch the stream in a browser and send drive commands to the **motor board** over UDP. The commands and port are in the [motor controller README](../motor_controller/README.md).
+```sh
+cd Core/depth-nav
+.venv/bin/python trainer_gui.py --camera http://192.168.1.60:81/stream
+```
+
+Choose **Output → UDP (Dirtlet)**, type the **motor board's** IP, start with a low **Robot speed**, then switch to **Drive**. **Esc** or the red button stops the robot.
 
 ## Settings (`config.py`)
 
 | Setting | Default | Notes |
 |---|---|---|
-| `FRAME_SIZE` | `"VGA"` | 640×480. Use `"QVGA"` (320×240) if the video lags. |
+| `FRAME_SIZE` | `"VGA"` | 640×480. Use `"QVGA"` (320×240) if the video lags. The depth model works fine on small frames. |
 | `JPEG_QUALITY` | `80` | 0–100. Lower means smaller frames, so faster over Wi-Fi. |
 | `FLIP_VERTICAL` / `MIRROR_HORIZONTAL` | `False` | Fix the picture if the camera is mounted upside down. |
 | `HTTP_PORT` | `81` | |
@@ -57,4 +62,4 @@ Watch the stream in a browser and send drive commands to the **motor board** ove
 
 ## Safety
 
-The rover doesn't depend on this board to stop. The motor board stops by itself after 500 ms without any command.
+The car doesn't depend on this board to stop. The Mac resends drive commands 10 times a second and sends `STOP` if no new video frame arrives for 0.3 s. On top of that, the motor board stops by itself after 500 ms without any command.
