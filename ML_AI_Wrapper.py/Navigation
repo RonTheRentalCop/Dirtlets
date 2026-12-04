@@ -1,0 +1,14 @@
+How will the rovers actually navigate different landscapes? 
+
+- Scrap the Ml Vision
+
+Use only info from the LIDAR camera based off telematry and nearest object at 0* to move forward. 
+
+Possibly could use the cam we already have in place for a 1d lidar camera to ensure rover saftey via not falling off a drop.
+
+
+Wait times would make it not viable for help. 
+
+How could we possibly use an enterprise AI with a prompt wrapper to aid in rover movement and navigation. 
+
+- Could we use a camera and hand over telematry info in order to get a better navigation result?
