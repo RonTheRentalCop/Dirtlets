@@ -32,22 +32,38 @@ Dirtlets are little robots designed to autonomously navigate, map, and record en
 
 ## Sponsors
 
-Dirtlets is a student project built by Site Spy Pigeon Studios. My school gave me a $200 grant to get started, and sponsors cover the rest: sensors, motors, ESP32 boards, and filament for more rovers in the swarm.
+Dirtlets is a student project built by Spy Pigeon Studios. My school gave me a $200 grant to get started, and sponsors cover the rest: two more rovers for swarm testing, solar charging, and a quadcopter scout.
+
+### Funding progress
+
+**Goal: $1,000 · Raised from sponsors: $0** (plus the $200 school grant)
+
+Every dollar in and every part bought is tracked in [FUNDING.md](FUNDING.md).
+
+| Contributor | Type | Amount |
+|---|---|---|
+| West Linn High School | Grant | $200 |
+| *Your company here* | | |
+
+### How to sponsor
+
+- **Donate:** [buymeacoffee.com/spypigeonstudios](https://buymeacoffee.com/spypigeonstudios)
+- **Checks, invoices, or parts donations:** email Owner@SpyPigeonStudios.com
+- Receipts are provided on request.
 
 **Sponsors are featured:**
 - Here, on the project's GitHub page, with your logo and a link
-- At the start and end of my YouTube and TikTok build videos, plus a link in every video description
+- At the start and end of my YouTube build videos ([@OpenDoorEngineering](https://www.youtube.com/@OpenDoorEngineering))
+- In every YouTube and TikTok video description
 - On the robots and on my science fair display (larger sponsorships)
 
 | Tier | Contribution | Recognition |
 |---|---|---|
 | Parts Sponsor | Donated parts (sensors, boards, motors, filament) | Logo and link here, part credited in the build docs, thank-you in the next video |
-| Supporter | $25–$75 | Name and link here and in video descriptions |
+| Supporter | $20–$75 | Name and link here and in video descriptions |
 | Bronze | $75–$150 | All of the above, plus logo on video end screens |
 | Silver | $150–$300 | All of the above, plus logo at the start of videos, on the robots, and on the fair board |
 | Gold | $300+ | All of the above, plus a dedicated thank-you segment and a results report after the fair |
-
-**Want to sponsor Dirtlets?** [Open a sponsorship request](https://github.com/RonTheRentalCop/Dirtlets/issues/new?title=Sponsorship%20inquiry) and I'll get back to you.
 
 ### Thank you to our sponsors
 
