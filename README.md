@@ -6,11 +6,9 @@ Dirtlets are little robots designed to autonomously navigate, map, and record en
 
 ## Rover Spinning
 
-<video src="Photos/rover_spin.mp4" controls muted playsinline width="720">
-  Rover spinning demonstration.
-</video>
+[![Dirtlets tracked rover render. Click to watch the spinning demo video.](Photos/rover_spin_preview.png)](https://github.com/RonTheRentalCop/Dirtlets/raw/main/Photos/rover_spin.mp4)
 
-If the video does not play inline, [watch it directly](Photos/rover_spin.mp4).
+▶️ Click the image to watch the 15-second spin demo ([download the MP4](https://github.com/RonTheRentalCop/Dirtlets/raw/main/Photos/rover_spin.mp4)).
 
 ## Documentation
 
@@ -31,3 +29,26 @@ If the video does not play inline, [watch it directly](Photos/rover_spin.mp4).
 - [Log Book](Log-Book.txt): dated project progress and decisions. More professional logging of information and direction than my problems file. 
 
 - [Photos](Photos): All photos used in various documentation surrounding the project
+
+## Sponsors
+
+Dirtlets is a student project built by Site Spy Pigeon Studios. My school gave me a $200 grant to get started, and sponsors cover the rest: sensors, motors, ESP32 boards, and filament for more rovers in the swarm.
+
+**Sponsors are featured:**
+- Here, on the project's GitHub page, with your logo and a link
+- At the start and end of my YouTube and TikTok build videos, plus a link in every video description
+- On the robots and on my science fair display (larger sponsorships)
+
+| Tier | Contribution | Recognition |
+|---|---|---|
+| Parts Sponsor | Donated parts (sensors, boards, motors, filament) | Logo and link here, part credited in the build docs, thank-you in the next video |
+| Supporter | $25–$75 | Name and link here and in video descriptions |
+| Bronze | $75–$150 | All of the above, plus logo on video end screens |
+| Silver | $150–$300 | All of the above, plus logo at the start of videos, on the robots, and on the fair board |
+| Gold | $300+ | All of the above, plus a dedicated thank-you segment and a results report after the fair |
+
+**Want to sponsor Dirtlets?** [Open a sponsorship request](https://github.com/RonTheRentalCop/Dirtlets/issues/new?title=Sponsorship%20inquiry) and I'll get back to you.
+
+### Thank you to our sponsors
+
+*Your logo could be here!*
