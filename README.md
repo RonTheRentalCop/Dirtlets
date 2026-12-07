@@ -67,4 +67,8 @@ Every dollar in and every part bought is tracked in [FUNDING.md](FUNDING.md).
 
 ### Thank you to our sponsors
 
+A big thank you to [PCBWay](https://www.pcbway.com/) for supporting Dirtlets and helping make this project possible.
+
+<a href="https://www.pcbway.com/"><img src="Photos/pcbway_logo.svg" alt="PCBWay" width="260"></a>
+
 *Your logo could be here!*
