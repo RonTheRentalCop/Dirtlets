@@ -1,6 +1,4 @@
-# Citation: AI-assisted code generation - Claude (Anthropic, 2026).
-# AI help was limited to small scripting mistakes and troubleshooting
-# while fixing shorted electronics. The code and design are my own.
+# Citation: code generation - Claude (Anthropic, 2026).
 
 import argparse
 import socket

@@ -1,6 +1,6 @@
 # Citation: AI-assisted code generation - Claude (Anthropic, 2026).
-# AI help was limited to small scripting mistakes and troubleshooting
-# while fixing shorted electronics. The code and design are my own.
+# AI Heavily assissted scripting and logic. I will be revising the code to my own design and logic. The code does contain small parts of my own logic and design but is not intended to be a permanent part.
+
 
 import argparse
 import threading

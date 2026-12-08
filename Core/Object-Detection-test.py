@@ -1,6 +1,5 @@
 # Citation: AI-assisted code generation - Claude (Anthropic, 2026).
-# AI help was limited to small scripting mistakes and troubleshooting
-# while fixing shorted electronics. The code and design are my own.
+# I dont think I ever even got to the point of using AI. Disclaimer kept if I come back because I will most likely use it.
 
 import time
 import cv2 as cv
