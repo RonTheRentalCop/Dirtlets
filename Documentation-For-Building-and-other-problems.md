@@ -10,9 +10,6 @@ Dirtlets are a prototype built to answer a single central question: How can a fl
 
 ## What does the working Architecture look like behind the bot?
 
-| Option 1 | Option 2 | Option 3 |
-|:---:|:---:|:---:|
-| ![Option 1](Photos/System-Overview.png) | ![Option 2](https.example.com) | ![Option 3](https://example.com) |
 
 
 ## Robot Control Loop
@@ -68,7 +65,6 @@ The question I get asked again and again. The reason I am not completing on boar
 
 These Rovers will use 
 
-![Heath Scoring Diagram](/Users/georgekoniaris/Dirtlets/dirtlets-swarm-flow.svg) 
 
 ## How does the robot traverse landscapes without getting stuck or hitting something?
 

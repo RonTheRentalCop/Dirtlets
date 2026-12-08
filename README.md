@@ -26,6 +26,8 @@ Dirtlets are little robots designed to autonomously navigate, map, and record en
 
 - [Depth Nav](Core/depth-nav/README.md): camera-only obstacle avoidance using an AI depth model, a trainer GUI, and the recorded training dataset.
 
+- [AI Use Log](AI-Use-Log.md): every use of AI in this project, with the prompts and what was used.
+
 - [Log Book](Log-Book.txt): dated project progress and decisions. More professional logging of information and direction than my problems file. 
 
 - [Photos](Photos): All photos used in various documentation surrounding the project
