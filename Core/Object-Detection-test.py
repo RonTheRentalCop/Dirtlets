@@ -1,5 +1,5 @@
-# Citation: AI-assisted code generation - Claude (Anthropic, 2026).
-# I dont think I ever even got to the point of using AI. Disclaimer kept if I come back because I will most likely use it.
+# Citation: No AI was used to write this file. All of the current code is my own.
+# I will most likely use AI on it later. If I do, I will cite it here and in AI-Use-Log.md.
 
 import time
 import cv2 as cv

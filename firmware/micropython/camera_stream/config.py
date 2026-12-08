@@ -1,3 +1,5 @@
+# Citation: No AI was used to write this file. All code is my own.
+
 HOSTNAME = "dirtlets-cam"
 HTTP_PORT = 81
 

@@ -1,3 +1,5 @@
+# Citation: No AI was used to write this file. All code is my own.
+
 # How will I go about creating a 3d map with a 2d lidar sensor?
 
 from lidar import RPLidar
