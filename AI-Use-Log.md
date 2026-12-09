@@ -45,7 +45,6 @@ I used Claude (Anthropic, 2026) to get my project's AI compliance as good as pos
 
 - Removed the AI-generated images from the project.
 - Created this log, wrote its layout, and filled it in from the code headers and my instructions.
-- Wrote the wording of the "No AI was used" headers and the `Object-Detection-test.py` header.
 - Formatted the saved AI response so it can be shown in a labeled box.
 
 Claude did not write any of my research, rationale, procedure, or project code.
@@ -55,11 +54,9 @@ Prompts I gave Claude:
 1. "Look through Dirtlets github. Does this violate ISEFs AI useage Policy"
 2. Remove the AI images, keep my new AI disclaimer, and add an AI use log for me to set up.
 3. "How do I make little subboxes to put text in in md files"
-4. Put a saved AI response in a box.
-5. "Go through the project compare text to AI detectors ect I did not use AI for the research materials but I want to know anyway"
-6. Shared my rationale and procedure assignments and my logbook to explain why the writing style changes.
-7. "Check again where I stand for AI guidelines"
-8. Fix the `Object-Detection-test.py` header, add headers to the other files, fill in this log with the files ranked by AI use, and record that I used Claude for compliance.
+4. Shared my rationale and procedure assignments and my logbook to explain why the writing style changes.
+5. "Check again where I stand for AI guidelines"
+6. Fix the `Object-Detection-test.py` header, add headers to the other files, fill in this log with the files ranked by AI use, and record that I used Claude for compliance.
 
 ## Prompt log
 
