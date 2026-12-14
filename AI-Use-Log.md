@@ -9,20 +9,21 @@ Score: 5 = mostly written by AI, 1 = AI only fixed small mistakes, 0 = no AI.
 | Rank | File | AI score | What AI did | Status |
 |---|---|---|---|---|
 | 1 | `Core/depth-nav/depth_nav.py` | 5 | AI heavily assisted the scripting and logic. Some of the logic and design is mine. | Scrapped. The depth model idea is no longer part of the project. |
-| 2 | `Core/joystick_server.py` | 4 | Claude generated the GUI and server code. I designed the movement logic based on joystick input. | In use |
-| 3 | `Core/autonomous_navigation.py` | 4 | Code generation by Claude. | In use |
-| 4 | `startup.py` | 4 | The menu, key handling, and video renderer were rewritten with Claude. The video-to-ASCII idea is based on https://github.com/davidumoru/ascii-render | In use |
-| 5 | `Core/Lidar_3d_map_test.py` | 3 | The initial logic and parts are mine. Claude generated the revisions. | In use |
-| 6 | `Core/depth-nav/trainer_gui.py` | 2 | Small scripting mistakes and troubleshooting. | Scrapped with the depth model |
-| 7 | `RC Website/driver_server.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 8 | `RC Website/main.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 9 | `RC Website/robot_server.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 10 | `firmware/micropython/motor_controller/motor.py` | 2 | Small scripting mistakes and troubleshooting while fixing shorted electronics. | In use |
-| 11 | `firmware/micropython/motor_controller/lidar.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 12 | `firmware/micropython/motor_controller/wifi.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 13 | `firmware/micropython/motor_controller/config.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 14 | `firmware/micropython/send_command.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
-| 15 | `Core/Object-Detection-test.py` | 0 | No AI yet. All current code is mine. The disclaimer is kept because I will most likely use AI on it later. | In use |
+| 2 | `Simulation/sim.py` | 4 | Claude generated large portions of the initial simulation code. I am fine-tuning it and changing it for accuracy against my real-world rover testing. | In use, being revised |
+| 3 | `Core/joystick_server.py` | 4 | Claude generated the GUI and server code. I designed the movement logic based on joystick input. | In use |
+| 4 | `Core/autonomous_navigation.py` | 4 | Code generation by Claude. | In use |
+| 5 | `startup.py` | 4 | The menu, key handling, and video renderer were rewritten with Claude. The video-to-ASCII idea is based on https://github.com/davidumoru/ascii-render | In use |
+| 6 | `Core/Lidar_3d_map_test.py` | 3 | The initial logic and parts are mine. Claude generated the revisions. | In use |
+| 7 | `Core/depth-nav/trainer_gui.py` | 2 | Small scripting mistakes and troubleshooting. | Scrapped with the depth model |
+| 8 | `RC Website/driver_server.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 9 | `RC Website/main.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 10 | `RC Website/robot_server.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 11 | `firmware/micropython/motor_controller/motor.py` | 2 | Small scripting mistakes and troubleshooting while fixing shorted electronics. | In use |
+| 12 | `firmware/micropython/motor_controller/lidar.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 13 | `firmware/micropython/motor_controller/wifi.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 14 | `firmware/micropython/motor_controller/config.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 15 | `firmware/micropython/send_command.py` | 2 | Small scripting mistakes and troubleshooting. | In use |
+| 16 | `Core/Object-Detection-test.py` | 0 | No AI yet. All current code is mine. The disclaimer is kept because I will most likely use AI on it later. | In use |
 
 Every other code file in the project was written by me without AI and says so in its header.
 
