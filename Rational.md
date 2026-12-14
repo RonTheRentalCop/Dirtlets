@@ -1,581 +1,3 @@
-# Assignment #4
-
-## Project Question
-
-How can a group of affordable, autonomous rovers work together to map unfamiliar terrain and identify promising landing areas more efficiently than one large rover?
-
-## Paragraph 1: Existing Knowledge and Engineering Background
-
-Researchers and engineers have already shown that robotic spacecraft can collect scientific data in environments that are difficult or dangerous for people to reach. NASA's Mars rovers use cameras, spectrometers, drills, and other instruments to study rocks, soil, and the history of Mars (NASA, n.d.). Engineers have also created multi robot missions. NASA's Cooperative Autonomous Distributed Robotic Exploration, or CADRE, mission is designed to demonstrate several small rovers working together on the Moon (NASA, 2024).
-
-Researchers and engineers learned these lessons by testing robots in laboratories, deserts, volcanic areas, and other difficult environments; developing sensors; and analyzing data from robotic missions. Multi robot research has also studied how robots can divide tasks and coordinate their actions (Gerkey & Mataric, 2004). Engineers still need to improve how low cost robots share information, maintain communication, select leaders, and continue working when one robot fails. The Dirtlets project addresses this challenge by proposing different rover roles, including scout rovers, science rovers, and communication or relay rovers. These roles could use similar tracked bases while carrying different sensors or equipment.
-
-## Paragraph 2: Important Keywords and Concepts
-
-### Swarm robotics
-
-Swarm robotics is an approach in which multiple robots coordinate as one system. Each robot follows local rules and shares information, allowing the group to complete tasks that would be difficult for one robot. This idea is related to collective behavior in social insects, bird flocks, and schools of fish (Beni & Wang, 1993).
-
-### Multi agent autonomous navigation
-
-A multi agent system contains several independent agents, such as robots, that communicate and make decisions while sharing an environment. Autonomous navigation means that a robot uses sensors, a map, and programmed rules to move without continuous human control. The robots must avoid obstacles, maintain safe routes, and coordinate their actions.
-
-### Lidar and RGB camera data
-
-Lidar, or light detection and ranging, measures distance by sending out laser pulses and measuring how long their reflections take to return. It can create a point cloud, which is a group of measured points representing the shape of the surroundings (NASA Earthdata, n.d.). An RGB camera records ordinary red, green, and blue color images. Combining lidar with RGB video can provide both the shape and visual appearance of an environment, but the sensors must be time synchronized and spatially calibrated so their measurements line up correctly.
-
-### Health Score (HS)
-
-The Health Score is a proposed numerical value for estimating how capable each rover is at a given moment. It could include battery level, motor condition, sensor status, communication quality, position, and mobility. The score would help the swarm select a temporary local leader instead of depending on one permanent leader.
-
-## Paragraph 3: Impact and Beneficiaries
-
-The project could benefit planetary scientists, mission planners, astronauts, space agencies, and private aerospace companies. These groups need reliable information about terrain, hazards, resources, and possible landing locations before sending people or expensive equipment to another world. A concrete example is a group of Dirtlets surveying several possible landing zones while a central computer compares slope, obstacles, surface roughness, and other measurements. That information could help mission planners reject an unsafe site before a much more expensive landing attempt.
-
-The project also has possible Earth based applications. Similar tracked robots could be adapted for tunnels, sewers, mines, industrial facilities, disaster areas, or other locations that are unsafe for people. Emergency response teams, infrastructure inspectors, and environmental researchers could benefit from robots that collect information while keeping people away from dangerous conditions.
-
-My personal connection to this project is that I am interested in space exploration, robotics, and building a practical swarm system with limited resources. I want to investigate whether a group of simpler robots can collect useful information without requiring a very expensive computer on every rover. The project connects to larger challenges in space exploration: reducing mission cost, improving resilience, increasing the area that can be surveyed, and making exploration safer for future crews.
-
-## Paragraph 4: Knowledge and Invention Gap
-
-Existing missions demonstrate both advanced single rover exploration and the promise of coordinated small rovers, but there is still a practical gap between those systems and an affordable prototype. A low cost swarm must coordinate mapping, video, obstacle avoidance, communication, and leadership while using inexpensive hardware with limited processing power. It must also continue operating when a rover or communication link fails.
-
-The specific gap addressed by this project is how to combine low cost ESP32 based rover hardware with central computer processing, lidar mapping, image recognition, and Health Score leadership in one workable system. This project will investigate whether the central computer can process streamed sensor data, maintain a shared map, select a capable local leader, and send safe navigation commands back to the swarm.
-
-## Paragraph 5: Proposed Approach
-
-To address this gap, I will build a proof of concept tracked rover using an ESP32 motor control board, an ESP32 camera, an RPLIDAR C1, an MPU 650, a motor driver, a UBEC regulator, a 3S LiPo battery, and two JGY 370 motors. The ESP32 boards will handle motor control, camera streaming, and basic sensor communication. A central computer will perform the more demanding operations.
-
-The original tracked design remains the long-term goal, but the first physical prototype may need to pivot to a larger wheeled chassis. The tracked approach has been difficult to adapt because I do not currently have the right tread materials, and the first chassis was too small to fit larger treads that would provide easier land traversal. The larger wheeled platform should also provide more room for the electronics, safer separation between power and signal wiring, and space for waterproofing and weatherproofing. This change is a practical prototype decision and does not remove the tracked rover concept from the overall project.
-
-For the first rover CAD version, I chose not to use the existing design I had listed earlier. I wanted a custom rover, so I created this CAD design myself, 100% by me. The screenshots in the [README](README.md#first-rover-cad-version) show this first custom CAD version; it documents the design direction and does not imply that the rover has already been built.
-
-The longer-term physical design will be a smaller version of a Mars-rover-style vehicle. The swarm will use a heterogeneous organization rather than giving every rover identical hardware. Each autonomous squad can contain roughly three specialized robots that cooperate while traveling together. One rover could focus on soil analysis, another could be dedicated to communication and telemetry relay, and another could use lidar and an RGB camera to navigate autonomously and record mapping data. A fourth type of rover could carry an arm controlled from an operator's RGB-camera view to collect rocks or soil, clear an obstruction, or help another rover escape when it becomes stuck. This organization allows the swarm to distribute expensive or specialized equipment instead of placing every sensor and tool on every robot.
-
-The central computer will use OpenCV to receive and process video and an established image recognition library, such as YOLO through Ultralytics, to identify objects. It will combine the video, lidar, inertial, and movement data to build a map and make navigation decisions. The project will not build an object recognition model from scratch. Instead, it will study how an existing model can be integrated into a low cost multi rover system.
-
-The robots will report their condition to the central computer. The computer will calculate a Health Score for each rover and use those scores to select a temporary local leader. The leader will help relay information from nearby rovers. If the leader's battery, mobility, sensors, or communication quality become worse, leadership can move to another rover. The central computer will then send commands for the group to travel safely, spread out, investigate an area, and update the shared map.
-
-## Why I Added This Design Change
-
-I am adding this section because the robot design has changed as I started thinking about what I can actually build and fit together. I still want the tracked rover idea for the bigger planetary version, but for the smaller prototype I want to move toward something that looks more like a smaller Mars rover. The original chassis and tread plan was giving me problems because I did not have the right materials for the treads and the chassis was too small to fit larger treads for easier land travel. I also need more room to separate the electronics and wires, protect the system from water and weather, and keep the telemetry system from becoming impossible to manage.
-
-The swarm will not be made out of four exact copies of the same robot. I am planning a group of different robots that work together by using different hardware for different jobs. They can move in squads of about three, with one robot focused on soil analysis, one robot acting as a communication and telemetry relay, and one robot using lidar and an RGB camera to map and record the area. Another type of robot could have an arm that an operator controls through an RGB-camera view. That robot could collect rocks or dirt, clear an obstruction, or help another rover if it gets stuck.
-
-This change does not erase the older tracked design or the writing about it. It adds a more realistic build direction for the first prototype. The main change is that the first rover may be larger and wheeled so I can fit the electronics and get the autonomous communication, mapping, and safety systems working before trying to build the more difficult tracked versions.
-
-Another reason this change became necessary was my 3D printer. The printer was a free one I found on Facebook Marketplace that I repaired, so it already had problems before I started printing the rover parts. At first it seemed like the gears, tracks, and axles were printing fine, but then the parts started coming out jumbled and unusable. I tried to fix it for about three to four weeks and only made a small amount of improvement. This made the tread design even harder because I could not depend on the printer to repeatedly produce accurate track parts. Because of this, starting with a larger wheeled chassis is a more realistic way to get the first prototype moving while I continue working on the printer and the tracked design.
-
-## Cohesive Rationale
-
-Traditional planetary exploration often depends on one extremely expensive rover or spacecraft. These vehicles can produce valuable scientific results, but a single vehicle may cover limited ground and becomes a single point of failure if it is damaged or loses communication. Research from robotic missions has shown the value of remote sensing, while newer work such as NASA's CADRE mission demonstrates the potential of multiple small rovers coordinating on the Moon (NASA, n.d.; NASA, 2024). However, an affordable system that combines swarm coordination, lidar mapping, video recognition, central processing, and dynamic leadership still needs practical testing.
-
-The Dirtlets project proposes a swarm of tracked rovers that can navigate autonomously and work together to survey unfamiliar terrain. For the first physical prototype, a larger wheeled platform may be used while the tracked design is developed further. Each rover would use lidar to measure distance, an RGB camera to provide visual information, and an inertial sensor to help estimate movement. A central computer would combine those streams into a shared map and analyze conditions such as obstacles, surface shape, and possible landing areas. A Health Score would compare each rover's battery, mobility, sensor condition, position, and communication quality so the swarm could select the most capable local leader and reassign leadership when necessary.
-
-This approach could help planetary scientists, mission planners, astronauts, and aerospace companies evaluate terrain before sending people or expensive equipment. It could also be adapted for dangerous Earth environments such as mines, tunnels, sewers, industrial facilities, and disaster areas. My personal motivation is to explore whether a group of affordable robots can perform useful cooperative work instead of depending on one very expensive machine. For the first prototype, ESP32 boards will stream video and control the motors while a central computer performs image recognition, lidar processing, mapping, and navigation. By testing this architecture, the project will address a specific engineering gap: whether low cost rover hardware and shared central computation can support reliable multi robot exploration.
-
-## Sources
-
-Beni, G., & Wang, J. (1993). Swarm intelligence in cellular robotic systems. In Proceedings of NATO Advanced Workshop on Robots and Biological Systems, pages 703 to 712. Springer.
-
-Gerkey, B. P., & Mataric, M. J. (2004). A formal analysis and taxonomy of task allocation in multi robot systems. The International Journal of Robotics Research, 23(9), 939 to 954.
-
-NASA. (2024). NASA's CADRE rovers to explore the Moon in 2026. NASA.
-
-NASA. (n.d.). Mars 2020 Perseverance rover. NASA Jet Propulsion Laboratory.
-
-NASA Earthdata. (n.d.). Lidar. NASA Earthdata.
-
-Adams, C., Smith, T., Woodard, A., Van Kints, E., Kempa, B., & Frank, J. (2024). Next-generation multi-agent swarm (NGS) study. NASA Ames Research Center.
-
-Decentralized path planning in lunar robot swarms: Local optimization for collision avoidance under constrained perception. (2026). IEEE. [https://xplorestaging.ieee.org/document/11101941](https://xplorestaging.ieee.org/document/11101941)
-
-E, J., Bao, R., Fan, J., Dai, Z., Cui, E., Li, N., & Wang, K. (2026). A scenario-driven review of multi-agent cooperation for lunar surface missions. Acta Astronautica, 248, 111-138. [https://www.sciencedirect.com/science/article/abs/pii/S0094576526003838?via%3Dihub](https://www.sciencedirect.com/science/article/abs/pii/S0094576526003838?via%3Dihub)
-
-Hinchey, M. G., Sterritt, R., Rouff, C., Rash, J. L., & Truszkowski, W. F. (2005). Autonomous and autonomic swarms. In Proceedings of the 2005 International Conference on Software Engineering Research and Practice (SERP'05). CSREA Press.
-
-Lunarminer framework for nature-inspired swarm robotics in lunar water ice extraction. (2024). Biomimetics, 9(11), 680. The original link is currently unavailable because the page was removed for maintenance.
-
-Martinez Rocamora, B., Kilic, C., Tatsch, C., Pereira, G. A. S., & Gross, J. N. (2023). Multi-robot cooperation for lunar in-situ resource utilization. Frontiers in Robotics and AI, 10, 1149080. https://doi.org/10.3389/frobt.2023.1149080
-
-NASA. (2025). What is NASA's Distributed Spacecraft Autonomy? NASA Ames Research Center. [https://www.nasa.gov/centers-and-facilities/ames/what-is-nasas-distributed-spacecraft-autonomy/](https://www.nasa.gov/centers-and-facilities/ames/what-is-nasas-distributed-spacecraft-autonomy/)
-
-NASA Jet Propulsion Laboratory. (n.d.). CADRE (Cooperative Autonomous Distributed Robotic Exploration). [https://www.jpl.nasa.gov/missions/cadre/](https://www.jpl.nasa.gov/missions/cadre/)
-
-REALMS2: Resilient exploration and lunar mapping system 2. (2025). arXiv.
-
-SKiD-SLAM: Resource-aware distributed multi-robot LiDAR SLAM for planetary missions with field deployments at analog sites. (2026). IEEE Transactions on Field Robotics. GitHub: [https://github.com/sparolab/SKiD-SLAM](https://github.com/sparolab/SKiD-SLAM)
-
-## YouTube Videos
-
-DIY Autonomous ESP32 Robot (GPS, Obstacle Avoidance). [https://www.youtube.com/watch?v=neAgJPl7brA](https://www.youtube.com/watch?v=neAgJPl7brA)
-
-
-## Procedure and Materials
-
-Project outline: I want to build a robust system of SWARM rovers in order to successfully autonomously navigate, traverse, and map unfammiler and unwelcoming environments.
-
-Scope: I am going to build a system that is native to gravitational environments (The parts are not suited or rated for zero gravity) as hardware is extremely expensive and requires ample protections. 
-
-Goal: Dirtlets will be capable of mapping, navigating, and coordinating with eachother autonomously. The mapping goal entails the rovers being able to map > 50% of douglas park by themselves, map lava tunnels, and other famous Oregon geological or ecological features.
-
-Engineering Goals: Dirtlets will be able to coordinate team tasks (Getting Rovers Unstuck) and getting them to traverse all terrain and conditions. (Snow, Ice, Asphalt, Mud, Dirt, Gravel, ECT), Leader selection (If a rover gets stuck or battery dies a new leader must be selected to cordinate and lead the mission.) Weather Proofing and robust electronics protections. An Effective Tracked System that includes suspension to reduce stress on the system, and capable to traverse all situations (Not water).
-
-Watch Videos of people creating devices ex rovers and other electronics projects to better understand the interworkings of the electronics necessary.
-
-Understand the core components of what make up these small smart devices
-
-The Rover needs a brain, Raspberry pies are far too expensive as much as I would like them but there is a solution. ESP-32 by Espressive systems makes a wide range of electronics capable of WIFI, Bluetooth, and other data transmitting systems while also being efficient and effective with power usage. The limitations of these devices are they are much less capable computing wise due to the chip and memory being limited.
-
-The Rover needs a body. I will CAD and design a tracked system in ONSHAPE, Fusion360, and Roblox Studio, to make an effective mostly 3d printable system. This design will most likely be 250-300mm long by 100-150 wide. RATIOS AND DESIGN ARE WORK IN PROGRESS AND NOT FINAL.
-
-Draw diagrams and conceptual designs for the rover
-
-
-
-(First Electronics test) Used an old RC car base as a platform for software development as not all parts arrived at the time. 
-
-
-Review electronics/hardware, and build the rover into a prompt via parts listing text based code firmware.
-
-Choice #1 
-Feed that prompt to an LLM to determine possible challenges that you may have not thought of that you may encounter.
-
-Choice #2 
-As an experienced online community or ask a teacher or mentor like Mr. Smith and take notes on what he thinks and things that may need to be changed.
-
-Revise, Repeat until you have consistently get a consensus that the hardware is solid and capable for the design. 
-
-Order The parts and Other Resources like wires, solder, soldering iron ect
-Receive and test each object to ensure all parts are in working order
-Educate yourself on electrical safety in preparation for construction
-Draw wiring diagrams and look online for resources relating to your microcontroller and the ports it has
-Learn what goes to what and construct a test machine
-
-Decide what language you would like to program the microcontroller boards in, I chose MicroPython as I do not know C++. 
-
-Read/watch material on how micropython actually can interact with hardware components. I first learned about network streaming and then motor control as parts started to arrive. 
-
-Create your first program to test out if your electronics arrived alive (Important step)
-This entails making the motor spin forwards and backwards, if you start with a wheeled system when learning to test out moving the front wheels via its servo.
-After completion, program a website host of a separate central computer that will communicate and direct the rover commands for the motors and make it controller like.
-
-Drive around your rover test rover to make sure everything is working and drive it hard to test voltage spikes and how your wiring system will handle it. (Super Important)
-
-During this testing phase I found that during quick motor direction changes voltage would spike and that caused issues in my initial design due to the motor controller only supporting a certain amount of voltage that is normal at baseline but when it surged during those spikes it would kill it. 
-
-
-After you are confident in your software and hardware systems, start work on preperation for swapping to a tracked system. I personally am redesigning the system I initially designed due to needs/wants with the project and as my old design was going to have issues driving in many environments. 
-
-Proceeding past that 3d print and fully construct your rover body. Test out track drive systems without Motors installed. This is the time to commit to a design so if you don’t like it now is the time to change it. (Speaking of the main body addons, track/wheel replacements are completely fine).
-
-Install your old hardware system from the test rover on to the main machine, or you can replace parts with new/different parts but document the change and why. In my case I had to switch to a much heavier motor controller due to the spikes in voltage needed to be less than what the driver can withstand so I can have a safer operating system. 
-
-Start training for the ML algorithm for the rovers autonomous driving and obstacle avoidance. For this project I am streaming all the data back to a central computer in which the central computer will take in all the perspectives layer an AI depth estimation system over the camera in which the ML algo will determine the path to take and based on that decision will send directions to the rover hopefully achieving a smooth driving system. 
-
-Start to CAD a holder and design part for the SLAM Mapping system on the rover. For this we will need to protect the LIDAR and Smart servo via securing it is a way that allows for free range of motion and uninterrupted mapping. This criteria will most likely lead us to situating this design on top of the rover. 
-
-Start testing on the lidar system first stationary to get calculations down and the software UI side for the lidar situated. Then we need to progress to rover testing via situating the design into the rovers system and integrating altimeter data ect speed direction and angle to add into the calculating for the 3d mapping. 
-
-After all devices undergo testing separately add them all in and test the full system at once and record notes on any issues navigating, moving, mapping, or communicating. Go back to the board and brainstorm/research fixes for the lack of whatever you see. It will most likely be a software issue but hardware problems can emerge. 
-
-After you are comfortable with the design, start to test in different environments and map in different areas. Fine tune any issues to try to resolve them easily and efficiently. Ask for advice from engineers or professionals about what could possibly be improved. At this point the design should be pretty late stage and working. 
-
- Make sure your design is to the tea of what you want. Make sure all systems work and the rover is functioning properly. If they are not, go back a step or two and retry the design. If you are happy with the product then go all the way back to step 4 when you order the parts and replicate the same drone and there will be bugs to fix along the way but as you have much more experience at this point the production should go faster. 
-
-After all of this make sure communication is seamless between the rovers and then make as many as you would like and start mapping and recording data! The swarm is the hardest part about the whole process with swarms effectively being an extremely difficult concept due to these hardware and software knowledge limitations. But after they start working take them everywhere navigating and mapping everything!
-
-At this point you are pretty much done but it is still possible for you to upgrade these. Turning these systems into heterogeneous systems is a far reaching goal. It would allow for possible soil sampling drones, HDC (high Definition Cameras) and even alien warning systems. But in all seriousness it is extremely important your drones are as robust and independent as possible at this point as it is reaching the point where effective autonomous navigation is one of if not the most important thing you can do. 
-
-## How Does This Idea Hold Up?
-#3: Does This Idea Hold Up?				Name(s):_____________________________________
-
-Standard: Project-Related Knowledge and Idea Development; I can gather, organize, and analyze what scientific texts say. I can use that information to clearly define a problem and explain how that problem is impacting the world in local and global ways.
-
-Instructions: You will use background research to investigate whether an idea represents a meaningful and researchable problem. Through the questions below, you will identify what is known, what is not yet known, and possible directions for further investigation.
-
-Criteria
-No Evidence (0)
-Beginning  (1)
-Approaching (2)
-Proficient (3)
-Mastery (4) ☐ includes everything in proficient and…
-Defining a Meaningful Problem
-
-
-
-
-
-
-☑ Clearly identifies a specific problem, phenomenon, or need and explains 
-☑☐ who/what is affected and 
-☑☐ why it matters
-☐ Frames the problem with nuance and specificity, recognizing that complex problems may have multiple causes, affected groups, or competing considerations
-☑☐ Uses background knowledge and/or research to distinguish the underlying problem from a symptom or broad topic
-Research & Use of Evidence
-
-
-
-
-
-
-☑☐ Uses at least two credible sources to accurately explain what experts know about the problem, including relevant methods and findings 
-☑☐ Information from sources is paraphrased accurately and connected to the student's investigation
-☐ Synthesizes information across sources rather than treating them as separate summaries 
-☐ Identifies meaningful patterns, differences, limitations, or relationships among sources 
-☑☐ Uses evidence from research to change, refine, or challenge their initial thinking
-Identifying Opportunities for Further Investigation
-
-
-
-
-
-
-☑☐ Identifies specific questions, uncertainties, limitations, or opportunities that emerge from the research 
-☑☐ Uses evidence from sources to explain why further investigation may be worthwhile 
-☐ Identifies a plausible research or engineering opportunity that emerges logically from the literature 
-☐ Distinguishes between something that is unknown, something that is already well established, and something that is worth investigating further 
-Idea Development & Feasibility
-
-
-
-
-
-
-☑☐ Generates multiple plausible research directions connected to the problem 
-☑☐ Considers what each direction would require in terms of time, resources, skills, and safety/ISEF considerations 
-☑☐ Identifies what they still need to learn before committing to a direction
-☑☐ Generates meaningfully different approaches to the problem rather than simply variations of the same idea 
-☑☐ Weighs tradeoffs between possible directions and can explain why one direction may be more promising at this point 
-☑☐ Shows evidence that research has changed or refined the project idea rather than simply confirming the original idea
-Reflection & Revision of Thinking
-
-
-
-
-
-
-☑☐ Clearly explains how research affected their thinking about the topic, problem, or possible project direction
-☐ Provides a specific, evidence-based account of how their thinking evolved 
-☐ Identifies an assumption, misconception, or initial idea that was challenged or refined by research 
-☐ Articulates a meaningful next question that emerges from this new understanding
-
-
-Before You Begin: Does This Idea Hold Up?
-In the last assignment, you generated topics, questions, and ideas that interest you. Now you are going to slow down and investigate one of those ideas.
-You are not expected to have your final research question yet. Your goal is to determine:
-What is the actual problem or phenomenon?
-Why does it matter?
-What do scientists, engineers, or other experts already know?
-What don't we know yet?
-What possible research or engineering directions could come from this?
-Is this an idea worth investigating further?
-A good science fair project is rarely created all at once. Researchers usually begin with a broad area of interest and then read, ask questions, discover problems, revise their thinking, and narrow their focus. Your job in this assignment is to begin that process.
-Part 1: Choose a Candidate Topic
-
-Look back at your brainstorming assignment. Choose the one topic or idea that you are currently most interested in investigating. If you are having difficulty choosing between multiple ideas, you may complete this assignment for more than one topic and compare them later.
-
- Autonomous vehicle/robotic navigation of the lunar and planetary surfaces
-
-
-
-
-
-
-Why are you personally interested in this topic? Think beyond "I think it's cool.” Instead, ask yourself: “What experience, question, class, hobby, career interest, problem, or personal connection makes you want to learn more?”
-
-
-
-The Mars rover is a huge inspiration for this project. I used to watch Mark Rober and he would always talk about his experience at NASA and I thought he was the coolest person ever. I also got the opportunity to go to Princeton last year and got to sit into a group of graduate students studying mechanical and aerospace engineering. The class was all about Multi Agent Systems which was led by one of the students studying for their PHD. She went over the projects that have been successful in testing on the ISS and the projects that failed and possible reasons why. She really inspired me to do a project this year because before that I really did not have a huge interest in robots in general.
-
-Part 2: What Do You Already Know?
-
-Before researching your topic, what background knowledge do you already have on this topic? Write down three detailed things. These could be facts, scientific concepts, vocabulary, experiences, things you’ve learned in previous classes, or things you have observed yourself 
-
-	Parts that we use here on earth may not work due to the zero gravity the robots need to go through to get to the moon, and the reduced gravity on the moon. Gravity fed drains, Pumps, Engines, Heat Dissipation Devices, Materials for construction like the fluid inside of gears bearings ect.
-
-	I know that the robots will need to use a scoring system to determine which one should perform what tasks. EX: What robot will be the Hub for the direction, leadership or navigation of the team of robots? What Robot will give direction to the other robots? What one will create the collaborative map or which one will send the data back to mission control? I want them to be able to self elect leaders based on their conditions like battery life, speed (if they are stuck), Conditions (Don’t elect the drone that is in an extremely exposed area getting almost blown over), or status (Like if the drone is alive or detecting something might be broken or stuck). 
-
-	I have learned from the class I shadowed for a week that I need to be prepared for failure and things that will be difficult to figure out. The teacher noted that very very few projects make it past their prototype and most if not all die soon after due to either 1) An cheaper better alternative for the same task 2) The task is too niche for a robot to do it vs a human. So in the end most fail due to the productivity vs the economics or the money the robot takes. But, my project is not aiming for the stars. It is a strong proof of concept for lunar and future robots that could use swarm technology to quickly navigate and select a viable habitable zone for future planetary bases.
-
-
-
-
-
-List at least three things you don't know or don't understand yet.
-
-
-How the electronics and hardware will work
-I have never used these controllers so it will be interesting for sure
-I have never actually coded anything for robotic systems/hardware as a whole, only software.
-
-
-Part 3: Define the Problem
-
-A topic is a broad area of interest.
-A problem is something within that topic that needs to be understood, explained, improved, measured, predicted, or solved. 
-
-Topic
-Problem
-Microplastics
-Microplastics enter aquatic environments and can be consumed by organisms, but the effects of different particle characteristics on organisms may not be fully understood.
-Electric vehicles
-Battery performance can decrease under certain environmental conditions, which can affect vehicle range and reliability.
-Wildfire detection
-Wildfires can spread rapidly, and detecting them early enough to respond effectively can be difficult in remote areas.
-
-
-What problem, phenomenon, or need might exist within your topic? Try to write this as a problem statement, rather than simply naming your topic.
-
-Planetary and lunar navigation is difficult and extremely slow. Furthermore, with the advancement of human technology, planetary missions are scheduled as soon as 2027. As we reach for the stars and attempt to find suitable locations to set up outposts, I believe that swarm robotic systems that can record conditions, 3D map areas, sample ground soil, and select areas of interest for bases could be an absolute game changer. 
-Why not just use a satellite? While satellites can see a top down or even a topographic view of a planet, they cannot record real-time weather or specific soil conditions. There could be toxic metals, evidence of past natural disasters, or high resolution surface information that only ground assets can detect. 
-
-
-
-Who or what is affected by this problem?
-
-NASA and space exploration companies or organizations. Many private companies could also benefit from these autonomous systems. One example is in areas where previously jobs were extremely dangerous and the workers end up exposed to some horrible chemicals due to them having to crawl through a tube to keep their job can now be replaced with robots to navigate through and identify and fix issues. 
-
-
-
-
-How are they affected?
-
-This technology is needed for the future of humans as we could fulfill the destiny of star wars. In all seriousness they could much more easily keep their multi billion investment safe if they can determine the correct area to build these bases. Space is also soon to be privatized with the race between numerous space organizations to mine many things for precious metals. 
-
-
-
-
-Why does this problem matter? Consider scientific, environmental, technological, economic, social, or human impacts.
-
-	This is the most important part in the process of planetary exploration. There is nothing more important of finding out the space and surrounding area is safe and habitable to an extent to the mission. If misplaces each failure can result in the death of astronauts Investments in bases, and possible funding cuts to space exploration and continued fear mongering by companies and Pac’s of interest. 
-
-
-Part 4: Investigate What Experts Already Know
-
-Now find at least two credible sources related to your candidate problem. Your sources could include:
-Peer-reviewed scientific articles
-University research
-Government agencies
-Scientific organizations
-Technical reports
-Patents
-Credible technical publications
-
-You are beginning a literature search, not trying to complete your entire background research yet.
-
-Source #1
-Citation/link: https://www.sciencedirect.com/science/article/abs/pii/S0094576523005751?__cf_chl_tk=aThCbiq7zUG4hQiI7A2AjdN1..3MPWBGCuyyFpvtP.8-1788886581-1.0.1.1-l5ChFGMmafeEf0O8lumOBxvRLpcQtPNVnN9JQ0Xwfqw
-
-
-
-
-
-
-What question, problem, or phenomenon does this source address?
-The fact that the need for multi-agent systems is becoming more apparent than the old way of using a single rover to navigate areas.
-
-
-
-
-
-
-
-
-What did the researchers/engineers already know?
-
-
-That robots just like these are essential to planetary exploration and future human - robotic interaction. 
-
-
-
-
-What did they do to investigate, understand, or solve the problem?
-They use multi-agent tech to find places and select leaders based on their condition in a more small-scale system. These agents are not so much to find landing spaces as they are to aid in finding planetary volitiles
-
-
-
-
-
-
-
-
-
-
-What did they learn?
-They learned that these systems are important to discovering life and important materials on other planets and that humans don’t have to be the only ones working on these missions. 
-
-
-
-
-
-
-
-
-
-Source #2
-Citation/link:https://tech.yahoo.com/science/articles/nasa-sending-fleet-drones-moon-003349601.html
-
-
-
-
-
-
-What question, problem, or phenomenon does this source address?
-They address NASA’s moon exploration project. It goes over that they are introducing swarm and multi agent system robotics. They are designed to explore the dark side of the moon that is very rough and craterful so they jump. These will collect info to support the incoming artemis missions.
-
-
-
-
-
-
-
-
-What did the researchers/engineers already know?
-They learned that rotorcraft can operate in extreme conditions. They use pre existing knowledge of material science and what will last and what will not to build these drones. 
-
-
-
-
-
-
-What did they do to investigate, understand, or solve the problem?
-
-
-They ran into the fact that it is extremely hard to navigate the lunar surface due to the extreme conditions and craters. What better thing to navigate that but a jumping drone? NASA made little drones that have 10 cameras each to find and identify landing spots and zones for new missions. Launch target is in 2028 and as of now they have prototypes made and in the making. 
-
-
-
-
-
-
-
-
-What did they learn?
-They learned that fast paced low cost missions are possible. It also breaks the streak of building a rover that costs hundreds of millions of dollars. This could mean a revelation in planetary navigation to use swarms instead of a big vehicle.
-
-
-
-
-
-
-
-
-
-Part 5: What Might Be Left to Investigate?
-
-A strong science fair project often grows from something that is unresolved, limited, unexplored, poorly understood, or capable of being improved. You do not need to prove that you have found a research gap yet. Instead, use what you have learned to identify possible opportunities for further investigation.
-	
-What questions do you still have? List at least three questions.
-
-How will I make them decide where they should be going?
-What should they look like and what changes might make them more compatible with the terrain?
-How should I make them as efficient as possible to minimise heat creation and battery energy wasting.
-
-
-
-Based on what I have learned so far, I think it might be useful to investigate…
-
-If I should switch from traditional wheels to treads. Or will the cost benefit analysis show its not worth it. But as I have read so far the wheeled systems are preferred because their movement is better modeled in physics and due to slipping treads are not. But the issue is I need treads to move on these highly irregular surfaces and soils. From dust/sand to rock they need to be able to keep going in all scenarios
- 
-
-
-What evidence from your sources makes you think this?
-
-All lunar and bots designed for planetary exploration all use a variation of tred like systems wether its on the wheel or on the tread. They also do use other systems but at the moment they are not as common and not proven to be reliable.
-
-
-
-What would you need to investigate further before you could say that this is actually a research or engineering gap?
-
-
-I have a knowledge gap in my ability to use hardware and configuration and 3d design and I would say its an engineering gap. I have yet to consult with some people of interest in regards to my rovers. I am also taking an online course of everything electronics to prepare myself for a 
-
-
-
-
-Important: “Nobody has studied this” is a claim that requires evidence. You are not expected to prove that your idea is completely original at this stage. You are identifying a possibility that deserves further investigation. In most peer-reviewed journals, the final section is usually called the conclusion and often researchers or engineers will explicitly state “a next step would be…” or “future researchers should consider…” 
-
-
-
-Part 6: Generate Possible Research Directions
-
-Generate at least three different ways you might explore your problem. You might test a relationship between variables, compare conditions, measure something, observe a phenomenon, analyze an existing dataset, build a prototype, improve an existing technology, develop a new method, model or simulate a system, or use mathematics or computer science.
-
- 
-Direction #1
-Direction #2
-Direction #3
-I could investigate/build/
-design…
-A Wheeled robotic system
-Flying or Jumping system like NASA’s new robot
-A rolling drone like a ball
-What makes this interesting?
-Easiest and cheapest to build 
-Rare, hard engineering for electronics and hardware
- Rare, Hard Engineering
-
-Would it even be worth it?
-What resources would I need?
- List of components are in my sheet
- List of components are in my sheet
-Frames and extra electronics	
- List of components are in my sheet
-Frame and more electronics
-What skills would I need to develop?
- Hardware and software engineering for the new components and knowledge of how to handle electrical systems
- Hardware and software engineering for the new components and knowledge of how to handle electrical systems
- Hardware and software engineering for the new components and knowledge of how to handle electrical systems
-How much time might it require?
- ~ 4 months
- ~ 4 months
- ~ 4 months
-Could I realistically do this in our class?
- Not in class but at home mostly 
- Not in class but at home mostly 
- Not in class but at home mostly 
-What safety/ISEF concerns might exist?
- Shocking myself but its unlikely. Possibly burning myself when soldering.
- Shocking myself but its unlikely. Possibly burning myself when soldering.
- Shocking myself but its unlikely. Possibly burning myself when soldering.
-What questions do I still need to answer?
- How I will even go about making mapping systems and collaborative lidar maps.
- How the jumping will work without destroying the whole robot. How I will make it jump in the first place that could also take place in space. 
-How to get this to roll while keeping electronics safe and stable in the small space. What use would this be over a traditional rover? Would wind make this design obsolete? 
-
-
-
-Part 7: Your Current Thinking
-Now is a good time to sit down with your science fair coordinator if you haven’t already, and tell her what direction you are leaning toward. 
-
-My topic is
-
-
-
-
-The problem or phenomenon I am interested in is:
-
-
-
-
-This problem matters because:
-
-
-
-
-Based on my initial research, we currently know:
-
-
-
-
-Something we do not yet know, or something that could be investigated further, is:
-
-
-
-
-Before I commit to this direction, I need to find out:
-
 ## Brainstorming #2
 
 #2: Brainstorming					Name(s):_____________________________________
@@ -1077,6 +499,510 @@ What would be a good next step to investigate/improve/solve?
 
 Try data transfer with the satellite with rovers on the ground. (Huge step but the largest one needed to succeed) 
 
+
+## How Does This Idea Hold Up?
+#3: Does This Idea Hold Up?				Name(s):_____________________________________
+
+Standard: Project-Related Knowledge and Idea Development; I can gather, organize, and analyze what scientific texts say. I can use that information to clearly define a problem and explain how that problem is impacting the world in local and global ways.
+
+Instructions: You will use background research to investigate whether an idea represents a meaningful and researchable problem. Through the questions below, you will identify what is known, what is not yet known, and possible directions for further investigation.
+
+Criteria
+No Evidence (0)
+Beginning  (1)
+Approaching (2)
+Proficient (3)
+Mastery (4) ☐ includes everything in proficient and…
+Defining a Meaningful Problem
+
+
+
+
+
+
+☑ Clearly identifies a specific problem, phenomenon, or need and explains 
+☑☐ who/what is affected and 
+☑☐ why it matters
+☐ Frames the problem with nuance and specificity, recognizing that complex problems may have multiple causes, affected groups, or competing considerations
+☑☐ Uses background knowledge and/or research to distinguish the underlying problem from a symptom or broad topic
+Research & Use of Evidence
+
+
+
+
+
+
+☑☐ Uses at least two credible sources to accurately explain what experts know about the problem, including relevant methods and findings 
+☑☐ Information from sources is paraphrased accurately and connected to the student's investigation
+☐ Synthesizes information across sources rather than treating them as separate summaries 
+☐ Identifies meaningful patterns, differences, limitations, or relationships among sources 
+☑☐ Uses evidence from research to change, refine, or challenge their initial thinking
+Identifying Opportunities for Further Investigation
+
+
+
+
+
+
+☑☐ Identifies specific questions, uncertainties, limitations, or opportunities that emerge from the research 
+☑☐ Uses evidence from sources to explain why further investigation may be worthwhile 
+☐ Identifies a plausible research or engineering opportunity that emerges logically from the literature 
+☐ Distinguishes between something that is unknown, something that is already well established, and something that is worth investigating further 
+Idea Development & Feasibility
+
+
+
+
+
+
+☑☐ Generates multiple plausible research directions connected to the problem 
+☑☐ Considers what each direction would require in terms of time, resources, skills, and safety/ISEF considerations 
+☑☐ Identifies what they still need to learn before committing to a direction
+☑☐ Generates meaningfully different approaches to the problem rather than simply variations of the same idea 
+☑☐ Weighs tradeoffs between possible directions and can explain why one direction may be more promising at this point 
+☑☐ Shows evidence that research has changed or refined the project idea rather than simply confirming the original idea
+Reflection & Revision of Thinking
+
+
+
+
+
+
+☑☐ Clearly explains how research affected their thinking about the topic, problem, or possible project direction
+☐ Provides a specific, evidence-based account of how their thinking evolved 
+☐ Identifies an assumption, misconception, or initial idea that was challenged or refined by research 
+☐ Articulates a meaningful next question that emerges from this new understanding
+
+
+Before You Begin: Does This Idea Hold Up?
+In the last assignment, you generated topics, questions, and ideas that interest you. Now you are going to slow down and investigate one of those ideas.
+You are not expected to have your final research question yet. Your goal is to determine:
+What is the actual problem or phenomenon?
+Why does it matter?
+What do scientists, engineers, or other experts already know?
+What don't we know yet?
+What possible research or engineering directions could come from this?
+Is this an idea worth investigating further?
+A good science fair project is rarely created all at once. Researchers usually begin with a broad area of interest and then read, ask questions, discover problems, revise their thinking, and narrow their focus. Your job in this assignment is to begin that process.
+Part 1: Choose a Candidate Topic
+
+Look back at your brainstorming assignment. Choose the one topic or idea that you are currently most interested in investigating. If you are having difficulty choosing between multiple ideas, you may complete this assignment for more than one topic and compare them later.
+
+ Autonomous vehicle/robotic navigation of the lunar and planetary surfaces
+
+
+
+
+
+
+Why are you personally interested in this topic? Think beyond "I think it's cool.” Instead, ask yourself: “What experience, question, class, hobby, career interest, problem, or personal connection makes you want to learn more?”
+
+
+
+The Mars rover is a huge inspiration for this project. I used to watch Mark Rober and he would always talk about his experience at NASA and I thought he was the coolest person ever. I also got the opportunity to go to Princeton last year and got to sit into a group of graduate students studying mechanical and aerospace engineering. The class was all about Multi Agent Systems which was led by one of the students studying for their PHD. She went over the projects that have been successful in testing on the ISS and the projects that failed and possible reasons why. She really inspired me to do a project this year because before that I really did not have a huge interest in robots in general.
+
+Part 2: What Do You Already Know?
+
+Before researching your topic, what background knowledge do you already have on this topic? Write down three detailed things. These could be facts, scientific concepts, vocabulary, experiences, things you’ve learned in previous classes, or things you have observed yourself 
+
+	Parts that we use here on earth may not work due to the zero gravity the robots need to go through to get to the moon, and the reduced gravity on the moon. Gravity fed drains, Pumps, Engines, Heat Dissipation Devices, Materials for construction like the fluid inside of gears bearings ect.
+
+	I know that the robots will need to use a scoring system to determine which one should perform what tasks. EX: What robot will be the Hub for the direction, leadership or navigation of the team of robots? What Robot will give direction to the other robots? What one will create the collaborative map or which one will send the data back to mission control? I want them to be able to self elect leaders based on their conditions like battery life, speed (if they are stuck), Conditions (Don’t elect the drone that is in an extremely exposed area getting almost blown over), or status (Like if the drone is alive or detecting something might be broken or stuck). 
+
+	I have learned from the class I shadowed for a week that I need to be prepared for failure and things that will be difficult to figure out. The teacher noted that very very few projects make it past their prototype and most if not all die soon after due to either 1) An cheaper better alternative for the same task 2) The task is too niche for a robot to do it vs a human. So in the end most fail due to the productivity vs the economics or the money the robot takes. But, my project is not aiming for the stars. It is a strong proof of concept for lunar and future robots that could use swarm technology to quickly navigate and select a viable habitable zone for future planetary bases.
+
+
+
+
+
+List at least three things you don't know or don't understand yet.
+
+
+How the electronics and hardware will work
+I have never used these controllers so it will be interesting for sure
+I have never actually coded anything for robotic systems/hardware as a whole, only software.
+
+
+Part 3: Define the Problem
+
+A topic is a broad area of interest.
+A problem is something within that topic that needs to be understood, explained, improved, measured, predicted, or solved. 
+
+Topic
+Problem
+Microplastics
+Microplastics enter aquatic environments and can be consumed by organisms, but the effects of different particle characteristics on organisms may not be fully understood.
+Electric vehicles
+Battery performance can decrease under certain environmental conditions, which can affect vehicle range and reliability.
+Wildfire detection
+Wildfires can spread rapidly, and detecting them early enough to respond effectively can be difficult in remote areas.
+
+
+What problem, phenomenon, or need might exist within your topic? Try to write this as a problem statement, rather than simply naming your topic.
+
+Planetary and lunar navigation is difficult and extremely slow. Furthermore, with the advancement of human technology, planetary missions are scheduled as soon as 2027. As we reach for the stars and attempt to find suitable locations to set up outposts, I believe that swarm robotic systems that can record conditions, 3D map areas, sample ground soil, and select areas of interest for bases could be an absolute game changer. 
+Why not just use a satellite? While satellites can see a top down or even a topographic view of a planet, they cannot record real-time weather or specific soil conditions. There could be toxic metals, evidence of past natural disasters, or high resolution surface information that only ground assets can detect. 
+
+
+
+Who or what is affected by this problem?
+
+NASA and space exploration companies or organizations. Many private companies could also benefit from these autonomous systems. One example is in areas where previously jobs were extremely dangerous and the workers end up exposed to some horrible chemicals due to them having to crawl through a tube to keep their job can now be replaced with robots to navigate through and identify and fix issues. 
+
+
+
+
+How are they affected?
+
+This technology is needed for the future of humans as we could fulfill the destiny of star wars. In all seriousness they could much more easily keep their multi billion investment safe if they can determine the correct area to build these bases. Space is also soon to be privatized with the race between numerous space organizations to mine many things for precious metals. 
+
+
+
+
+Why does this problem matter? Consider scientific, environmental, technological, economic, social, or human impacts.
+
+	This is the most important part in the process of planetary exploration. There is nothing more important of finding out the space and surrounding area is safe and habitable to an extent to the mission. If misplaces each failure can result in the death of astronauts Investments in bases, and possible funding cuts to space exploration and continued fear mongering by companies and Pac’s of interest. 
+
+
+Part 4: Investigate What Experts Already Know
+
+Now find at least two credible sources related to your candidate problem. Your sources could include:
+Peer-reviewed scientific articles
+University research
+Government agencies
+Scientific organizations
+Technical reports
+Patents
+Credible technical publications
+
+You are beginning a literature search, not trying to complete your entire background research yet.
+
+Source #1
+Citation/link: https://www.sciencedirect.com/science/article/abs/pii/S0094576523005751?__cf_chl_tk=aThCbiq7zUG4hQiI7A2AjdN1..3MPWBGCuyyFpvtP.8-1788886581-1.0.1.1-l5ChFGMmafeEf0O8lumOBxvRLpcQtPNVnN9JQ0Xwfqw
+
+
+
+
+
+
+What question, problem, or phenomenon does this source address?
+The fact that the need for multi-agent systems is becoming more apparent than the old way of using a single rover to navigate areas.
+
+
+
+
+
+
+
+
+What did the researchers/engineers already know?
+
+
+That robots just like these are essential to planetary exploration and future human - robotic interaction. 
+
+
+
+
+What did they do to investigate, understand, or solve the problem?
+They use multi-agent tech to find places and select leaders based on their condition in a more small-scale system. These agents are not so much to find landing spaces as they are to aid in finding planetary volitiles
+
+
+
+
+
+
+
+
+
+
+What did they learn?
+They learned that these systems are important to discovering life and important materials on other planets and that humans don’t have to be the only ones working on these missions. 
+
+
+
+
+
+
+
+
+
+Source #2
+Citation/link:https://tech.yahoo.com/science/articles/nasa-sending-fleet-drones-moon-003349601.html
+
+
+
+
+
+
+What question, problem, or phenomenon does this source address?
+They address NASA’s moon exploration project. It goes over that they are introducing swarm and multi agent system robotics. They are designed to explore the dark side of the moon that is very rough and craterful so they jump. These will collect info to support the incoming artemis missions.
+
+
+
+
+
+
+
+
+What did the researchers/engineers already know?
+They learned that rotorcraft can operate in extreme conditions. They use pre existing knowledge of material science and what will last and what will not to build these drones. 
+
+
+
+
+
+
+What did they do to investigate, understand, or solve the problem?
+
+
+They ran into the fact that it is extremely hard to navigate the lunar surface due to the extreme conditions and craters. What better thing to navigate that but a jumping drone? NASA made little drones that have 10 cameras each to find and identify landing spots and zones for new missions. Launch target is in 2028 and as of now they have prototypes made and in the making. 
+
+
+
+
+
+
+
+
+What did they learn?
+They learned that fast paced low cost missions are possible. It also breaks the streak of building a rover that costs hundreds of millions of dollars. This could mean a revelation in planetary navigation to use swarms instead of a big vehicle.
+
+
+
+
+
+
+
+
+
+Part 5: What Might Be Left to Investigate?
+
+A strong science fair project often grows from something that is unresolved, limited, unexplored, poorly understood, or capable of being improved. You do not need to prove that you have found a research gap yet. Instead, use what you have learned to identify possible opportunities for further investigation.
+	
+What questions do you still have? List at least three questions.
+
+How will I make them decide where they should be going?
+What should they look like and what changes might make them more compatible with the terrain?
+How should I make them as efficient as possible to minimise heat creation and battery energy wasting.
+
+
+
+Based on what I have learned so far, I think it might be useful to investigate…
+
+If I should switch from traditional wheels to treads. Or will the cost benefit analysis show its not worth it. But as I have read so far the wheeled systems are preferred because their movement is better modeled in physics and due to slipping treads are not. But the issue is I need treads to move on these highly irregular surfaces and soils. From dust/sand to rock they need to be able to keep going in all scenarios
+ 
+
+
+What evidence from your sources makes you think this?
+
+All lunar and bots designed for planetary exploration all use a variation of tred like systems wether its on the wheel or on the tread. They also do use other systems but at the moment they are not as common and not proven to be reliable.
+
+
+
+What would you need to investigate further before you could say that this is actually a research or engineering gap?
+
+
+I have a knowledge gap in my ability to use hardware and configuration and 3d design and I would say its an engineering gap. I have yet to consult with some people of interest in regards to my rovers. I am also taking an online course of everything electronics to prepare myself for a 
+
+
+
+
+Important: “Nobody has studied this” is a claim that requires evidence. You are not expected to prove that your idea is completely original at this stage. You are identifying a possibility that deserves further investigation. In most peer-reviewed journals, the final section is usually called the conclusion and often researchers or engineers will explicitly state “a next step would be…” or “future researchers should consider…” 
+
+
+
+Part 6: Generate Possible Research Directions
+
+Generate at least three different ways you might explore your problem. You might test a relationship between variables, compare conditions, measure something, observe a phenomenon, analyze an existing dataset, build a prototype, improve an existing technology, develop a new method, model or simulate a system, or use mathematics or computer science.
+
+ 
+Direction #1
+Direction #2
+Direction #3
+I could investigate/build/
+design…
+A Wheeled robotic system
+Flying or Jumping system like NASA’s new robot
+A rolling drone like a ball
+What makes this interesting?
+Easiest and cheapest to build 
+Rare, hard engineering for electronics and hardware
+ Rare, Hard Engineering
+
+Would it even be worth it?
+What resources would I need?
+ List of components are in my sheet
+ List of components are in my sheet
+Frames and extra electronics	
+ List of components are in my sheet
+Frame and more electronics
+What skills would I need to develop?
+ Hardware and software engineering for the new components and knowledge of how to handle electrical systems
+ Hardware and software engineering for the new components and knowledge of how to handle electrical systems
+ Hardware and software engineering for the new components and knowledge of how to handle electrical systems
+How much time might it require?
+ ~ 4 months
+ ~ 4 months
+ ~ 4 months
+Could I realistically do this in our class?
+ Not in class but at home mostly 
+ Not in class but at home mostly 
+ Not in class but at home mostly 
+What safety/ISEF concerns might exist?
+ Shocking myself but its unlikely. Possibly burning myself when soldering.
+ Shocking myself but its unlikely. Possibly burning myself when soldering.
+ Shocking myself but its unlikely. Possibly burning myself when soldering.
+What questions do I still need to answer?
+ How I will even go about making mapping systems and collaborative lidar maps.
+ How the jumping will work without destroying the whole robot. How I will make it jump in the first place that could also take place in space. 
+How to get this to roll while keeping electronics safe and stable in the small space. What use would this be over a traditional rover? Would wind make this design obsolete? 
+
+
+
+Part 7: Your Current Thinking
+Now is a good time to sit down with your science fair coordinator if you haven’t already, and tell her what direction you are leaning toward. 
+
+My topic is
+
+
+
+
+The problem or phenomenon I am interested in is:
+
+
+
+
+This problem matters because:
+
+
+
+
+Based on my initial research, we currently know:
+
+
+
+
+Something we do not yet know, or something that could be investigated further, is:
+
+
+
+
+Before I commit to this direction, I need to find out:
+
+
+# Assignment #4
+
+## Project Question
+
+How can a group of affordable, autonomous rovers work together to map unfamiliar terrain and identify promising landing areas more efficiently than one large rover?
+
+## Paragraph 1: Existing Knowledge and Engineering Background
+
+Researchers and engineers have already shown that robotic spacecraft can collect scientific data in environments that are difficult or dangerous for people to reach. NASA's Mars rovers use cameras, spectrometers, drills, and other instruments to study rocks, soil, and the history of Mars (NASA, n.d.). Engineers have also created multi robot missions. NASA's Cooperative Autonomous Distributed Robotic Exploration, or CADRE, mission is designed to demonstrate several small rovers working together on the Moon (NASA, 2024).
+
+Researchers and engineers learned these lessons by testing robots in laboratories, deserts, volcanic areas, and other difficult environments; developing sensors; and analyzing data from robotic missions. Multi robot research has also studied how robots can divide tasks and coordinate their actions (Gerkey & Mataric, 2004). Engineers still need to improve how low cost robots share information, maintain communication, select leaders, and continue working when one robot fails. The Dirtlets project addresses this challenge by proposing different rover roles, including scout rovers, science rovers, and communication or relay rovers. These roles could use similar tracked bases while carrying different sensors or equipment.
+
+## Paragraph 2: Important Keywords and Concepts
+
+### Swarm robotics
+
+Swarm robotics is an approach in which multiple robots coordinate as one system. Each robot follows local rules and shares information, allowing the group to complete tasks that would be difficult for one robot. This idea is related to collective behavior in social insects, bird flocks, and schools of fish (Beni & Wang, 1993).
+
+### Multi agent autonomous navigation
+
+A multi agent system contains several independent agents, such as robots, that communicate and make decisions while sharing an environment. Autonomous navigation means that a robot uses sensors, a map, and programmed rules to move without continuous human control. The robots must avoid obstacles, maintain safe routes, and coordinate their actions.
+
+### Lidar and RGB camera data
+
+Lidar, or light detection and ranging, measures distance by sending out laser pulses and measuring how long their reflections take to return. It can create a point cloud, which is a group of measured points representing the shape of the surroundings (NASA Earthdata, n.d.). An RGB camera records ordinary red, green, and blue color images. Combining lidar with RGB video can provide both the shape and visual appearance of an environment, but the sensors must be time synchronized and spatially calibrated so their measurements line up correctly.
+
+### Health Score (HS)
+
+The Health Score is a proposed numerical value for estimating how capable each rover is at a given moment. It could include battery level, motor condition, sensor status, communication quality, position, and mobility. The score would help the swarm select a temporary local leader instead of depending on one permanent leader.
+
+## Paragraph 3: Impact and Beneficiaries
+
+The project could benefit planetary scientists, mission planners, astronauts, space agencies, and private aerospace companies. These groups need reliable information about terrain, hazards, resources, and possible landing locations before sending people or expensive equipment to another world. A concrete example is a group of Dirtlets surveying several possible landing zones while a central computer compares slope, obstacles, surface roughness, and other measurements. That information could help mission planners reject an unsafe site before a much more expensive landing attempt.
+
+The project also has possible Earth based applications. Similar tracked robots could be adapted for tunnels, sewers, mines, industrial facilities, disaster areas, or other locations that are unsafe for people. Emergency response teams, infrastructure inspectors, and environmental researchers could benefit from robots that collect information while keeping people away from dangerous conditions.
+
+My personal connection to this project is that I am interested in space exploration, robotics, and building a practical swarm system with limited resources. I want to investigate whether a group of simpler robots can collect useful information without requiring a very expensive computer on every rover. The project connects to larger challenges in space exploration: reducing mission cost, improving resilience, increasing the area that can be surveyed, and making exploration safer for future crews.
+
+## Paragraph 4: Knowledge and Invention Gap
+
+Existing missions demonstrate both advanced single rover exploration and the promise of coordinated small rovers, but there is still a practical gap between those systems and an affordable prototype. A low cost swarm must coordinate mapping, video, obstacle avoidance, communication, and leadership while using inexpensive hardware with limited processing power. It must also continue operating when a rover or communication link fails.
+
+The specific gap addressed by this project is how to combine low cost ESP32 based rover hardware with central computer processing, lidar mapping, image recognition, and Health Score leadership in one workable system. This project will investigate whether the central computer can process streamed sensor data, maintain a shared map, select a capable local leader, and send safe navigation commands back to the swarm.
+
+## Paragraph 5: Proposed Approach
+
+To address this gap, I will build a proof of concept tracked rover using an ESP32 motor control board, an ESP32 camera, an RPLIDAR C1, an MPU 650, a motor driver, a UBEC regulator, a 3S LiPo battery, and two JGY 370 motors. The ESP32 boards will handle motor control, camera streaming, and basic sensor communication. A central computer will perform the more demanding operations.
+
+The original tracked design remains the long-term goal, but the first physical prototype may need to pivot to a larger wheeled chassis. The tracked approach has been difficult to adapt because I do not currently have the right tread materials, and the first chassis was too small to fit larger treads that would provide easier land traversal. The larger wheeled platform should also provide more room for the electronics, safer separation between power and signal wiring, and space for waterproofing and weatherproofing. This change is a practical prototype decision and does not remove the tracked rover concept from the overall project.
+
+For the first rover CAD version, I chose not to use the existing design I had listed earlier. I wanted a custom rover, so I created this CAD design myself, 100% by me. The screenshots in the [README](README.md#first-rover-cad-version) show this first custom CAD version; it documents the design direction and does not imply that the rover has already been built.
+
+The longer-term physical design will be a smaller version of a Mars-rover-style vehicle. The swarm will use a heterogeneous organization rather than giving every rover identical hardware. Each autonomous squad can contain roughly three specialized robots that cooperate while traveling together. One rover could focus on soil analysis, another could be dedicated to communication and telemetry relay, and another could use lidar and an RGB camera to navigate autonomously and record mapping data. A fourth type of rover could carry an arm controlled from an operator's RGB-camera view to collect rocks or soil, clear an obstruction, or help another rover escape when it becomes stuck. This organization allows the swarm to distribute expensive or specialized equipment instead of placing every sensor and tool on every robot.
+
+The central computer will use OpenCV to receive and process video and an established image recognition library, such as YOLO through Ultralytics, to identify objects. It will combine the video, lidar, inertial, and movement data to build a map and make navigation decisions. The project will not build an object recognition model from scratch. Instead, it will study how an existing model can be integrated into a low cost multi rover system.
+
+The robots will report their condition to the central computer. The computer will calculate a Health Score for each rover and use those scores to select a temporary local leader. The leader will help relay information from nearby rovers. If the leader's battery, mobility, sensors, or communication quality become worse, leadership can move to another rover. The central computer will then send commands for the group to travel safely, spread out, investigate an area, and update the shared map.
+
+## Why I Added This Design Change
+
+I am adding this section because the robot design has changed as I started thinking about what I can actually build and fit together. I still want the tracked rover idea for the bigger planetary version, but for the smaller prototype I want to move toward something that looks more like a smaller Mars rover. The original chassis and tread plan was giving me problems because I did not have the right materials for the treads and the chassis was too small to fit larger treads for easier land travel. I also need more room to separate the electronics and wires, protect the system from water and weather, and keep the telemetry system from becoming impossible to manage.
+
+The swarm will not be made out of four exact copies of the same robot. I am planning a group of different robots that work together by using different hardware for different jobs. They can move in squads of about three, with one robot focused on soil analysis, one robot acting as a communication and telemetry relay, and one robot using lidar and an RGB camera to map and record the area. Another type of robot could have an arm that an operator controls through an RGB-camera view. That robot could collect rocks or dirt, clear an obstruction, or help another rover if it gets stuck.
+
+This change does not erase the older tracked design or the writing about it. It adds a more realistic build direction for the first prototype. The main change is that the first rover may be larger and wheeled so I can fit the electronics and get the autonomous communication, mapping, and safety systems working before trying to build the more difficult tracked versions.
+
+Another reason this change became necessary was my 3D printer. The printer was a free one I found on Facebook Marketplace that I repaired, so it already had problems before I started printing the rover parts. At first it seemed like the gears, tracks, and axles were printing fine, but then the parts started coming out jumbled and unusable. I tried to fix it for about three to four weeks and only made a small amount of improvement. This made the tread design even harder because I could not depend on the printer to repeatedly produce accurate track parts. Because of this, starting with a larger wheeled chassis is a more realistic way to get the first prototype moving while I continue working on the printer and the tracked design.
+
+## Cohesive Rationale
+
+Traditional planetary exploration often depends on one extremely expensive rover or spacecraft. These vehicles can produce valuable scientific results, but a single vehicle may cover limited ground and becomes a single point of failure if it is damaged or loses communication. Research from robotic missions has shown the value of remote sensing, while newer work such as NASA's CADRE mission demonstrates the potential of multiple small rovers coordinating on the Moon (NASA, n.d.; NASA, 2024). However, an affordable system that combines swarm coordination, lidar mapping, video recognition, central processing, and dynamic leadership still needs practical testing.
+
+The Dirtlets project proposes a swarm of tracked rovers that can navigate autonomously and work together to survey unfamiliar terrain. For the first physical prototype, a larger wheeled platform may be used while the tracked design is developed further. Each rover would use lidar to measure distance, an RGB camera to provide visual information, and an inertial sensor to help estimate movement. A central computer would combine those streams into a shared map and analyze conditions such as obstacles, surface shape, and possible landing areas. A Health Score would compare each rover's battery, mobility, sensor condition, position, and communication quality so the swarm could select the most capable local leader and reassign leadership when necessary.
+
+This approach could help planetary scientists, mission planners, astronauts, and aerospace companies evaluate terrain before sending people or expensive equipment. It could also be adapted for dangerous Earth environments such as mines, tunnels, sewers, industrial facilities, and disaster areas. My personal motivation is to explore whether a group of affordable robots can perform useful cooperative work instead of depending on one very expensive machine. For the first prototype, ESP32 boards will stream video and control the motors while a central computer performs image recognition, lidar processing, mapping, and navigation. By testing this architecture, the project will address a specific engineering gap: whether low cost rover hardware and shared central computation can support reliable multi robot exploration.
+
+## Sources
+
+Beni, G., & Wang, J. (1993). Swarm intelligence in cellular robotic systems. In Proceedings of NATO Advanced Workshop on Robots and Biological Systems, pages 703 to 712. Springer.
+
+Gerkey, B. P., & Mataric, M. J. (2004). A formal analysis and taxonomy of task allocation in multi robot systems. The International Journal of Robotics Research, 23(9), 939 to 954.
+
+NASA. (2024). NASA's CADRE rovers to explore the Moon in 2026. NASA.
+
+NASA. (n.d.). Mars 2020 Perseverance rover. NASA Jet Propulsion Laboratory.
+
+NASA Earthdata. (n.d.). Lidar. NASA Earthdata.
+
+Adams, C., Smith, T., Woodard, A., Van Kints, E., Kempa, B., & Frank, J. (2024). Next-generation multi-agent swarm (NGS) study. NASA Ames Research Center.
+
+Decentralized path planning in lunar robot swarms: Local optimization for collision avoidance under constrained perception. (2026). IEEE. [https://xplorestaging.ieee.org/document/11101941](https://xplorestaging.ieee.org/document/11101941)
+
+E, J., Bao, R., Fan, J., Dai, Z., Cui, E., Li, N., & Wang, K. (2026). A scenario-driven review of multi-agent cooperation for lunar surface missions. Acta Astronautica, 248, 111-138. [https://www.sciencedirect.com/science/article/abs/pii/S0094576526003838?via%3Dihub](https://www.sciencedirect.com/science/article/abs/pii/S0094576526003838?via%3Dihub)
+
+Hinchey, M. G., Sterritt, R., Rouff, C., Rash, J. L., & Truszkowski, W. F. (2005). Autonomous and autonomic swarms. In Proceedings of the 2005 International Conference on Software Engineering Research and Practice (SERP'05). CSREA Press.
+
+Lunarminer framework for nature-inspired swarm robotics in lunar water ice extraction. (2024). Biomimetics, 9(11), 680. The original link is currently unavailable because the page was removed for maintenance.
+
+Martinez Rocamora, B., Kilic, C., Tatsch, C., Pereira, G. A. S., & Gross, J. N. (2023). Multi-robot cooperation for lunar in-situ resource utilization. Frontiers in Robotics and AI, 10, 1149080. https://doi.org/10.3389/frobt.2023.1149080
+
+NASA. (2025). What is NASA's Distributed Spacecraft Autonomy? NASA Ames Research Center. [https://www.nasa.gov/centers-and-facilities/ames/what-is-nasas-distributed-spacecraft-autonomy/](https://www.nasa.gov/centers-and-facilities/ames/what-is-nasas-distributed-spacecraft-autonomy/)
+
+NASA Jet Propulsion Laboratory. (n.d.). CADRE (Cooperative Autonomous Distributed Robotic Exploration). [https://www.jpl.nasa.gov/missions/cadre/](https://www.jpl.nasa.gov/missions/cadre/)
+
+REALMS2: Resilient exploration and lunar mapping system 2. (2025). arXiv.
+
+SKiD-SLAM: Resource-aware distributed multi-robot LiDAR SLAM for planetary missions with field deployments at analog sites. (2026). IEEE Transactions on Field Robotics. GitHub: [https://github.com/sparolab/SKiD-SLAM](https://github.com/sparolab/SKiD-SLAM)
+
+## YouTube Videos
+
+DIY Autonomous ESP32 Robot (GPS, Obstacle Avoidance). [https://www.youtube.com/watch?v=neAgJPl7brA](https://www.youtube.com/watch?v=neAgJPl7brA)
+
+
 ## Topic Design Question/Goal Criteria
 
 #5: Topic to Question/Goal + Hypothesis/Criteria	Name(s):_____________________________________
@@ -1436,6 +1362,7 @@ If you want to clarify further, please write an explanation and description of y
 
 
 I might add a person to the project to help with 3d modeling or I will just figure it out myself I don’t know yet
+
 
 ## Topic to Question/Goal + Hypothesis/Criteria
 
@@ -2037,6 +1964,7 @@ Parenthetical
 
 van der Meer, Dave, et al. “REALMS2 -- Resilient Exploration And Lunar Mapping System 2 -- A Comprehensive Approach.” arXiv [Cs.RO], 2025, arXiv, arxiv.org/abs/2510.26638.
 
+
 ## 7 Procedure/Materials
 
 #7 - Procedure & Materials List				         Name(s):_______________________________________
@@ -2594,6 +2522,83 @@ Check this box if you WILL apply for the Grant
 Check this box if you don’t need a Grant
 
 
+## Procedure and Materials
+
+Project outline: I want to build a robust system of SWARM rovers in order to successfully autonomously navigate, traverse, and map unfammiler and unwelcoming environments.
+
+Scope: I am going to build a system that is native to gravitational environments (The parts are not suited or rated for zero gravity) as hardware is extremely expensive and requires ample protections. 
+
+Goal: Dirtlets will be capable of mapping, navigating, and coordinating with eachother autonomously. The mapping goal entails the rovers being able to map > 50% of douglas park by themselves, map lava tunnels, and other famous Oregon geological or ecological features.
+
+Engineering Goals: Dirtlets will be able to coordinate team tasks (Getting Rovers Unstuck) and getting them to traverse all terrain and conditions. (Snow, Ice, Asphalt, Mud, Dirt, Gravel, ECT), Leader selection (If a rover gets stuck or battery dies a new leader must be selected to cordinate and lead the mission.) Weather Proofing and robust electronics protections. An Effective Tracked System that includes suspension to reduce stress on the system, and capable to traverse all situations (Not water).
+
+Watch Videos of people creating devices ex rovers and other electronics projects to better understand the interworkings of the electronics necessary.
+
+Understand the core components of what make up these small smart devices
+
+The Rover needs a brain, Raspberry pies are far too expensive as much as I would like them but there is a solution. ESP-32 by Espressive systems makes a wide range of electronics capable of WIFI, Bluetooth, and other data transmitting systems while also being efficient and effective with power usage. The limitations of these devices are they are much less capable computing wise due to the chip and memory being limited.
+
+The Rover needs a body. I will CAD and design a tracked system in ONSHAPE, Fusion360, and Roblox Studio, to make an effective mostly 3d printable system. This design will most likely be 250-300mm long by 100-150 wide. RATIOS AND DESIGN ARE WORK IN PROGRESS AND NOT FINAL.
+
+Draw diagrams and conceptual designs for the rover
+
+
+
+(First Electronics test) Used an old RC car base as a platform for software development as not all parts arrived at the time. 
+
+
+Review electronics/hardware, and build the rover into a prompt via parts listing text based code firmware.
+
+Choice #1 
+Feed that prompt to an LLM to determine possible challenges that you may have not thought of that you may encounter.
+
+Choice #2 
+As an experienced online community or ask a teacher or mentor like Mr. Smith and take notes on what he thinks and things that may need to be changed.
+
+Revise, Repeat until you have consistently get a consensus that the hardware is solid and capable for the design. 
+
+Order The parts and Other Resources like wires, solder, soldering iron ect
+Receive and test each object to ensure all parts are in working order
+Educate yourself on electrical safety in preparation for construction
+Draw wiring diagrams and look online for resources relating to your microcontroller and the ports it has
+Learn what goes to what and construct a test machine
+
+Decide what language you would like to program the microcontroller boards in, I chose MicroPython as I do not know C++. 
+
+Read/watch material on how micropython actually can interact with hardware components. I first learned about network streaming and then motor control as parts started to arrive. 
+
+Create your first program to test out if your electronics arrived alive (Important step)
+This entails making the motor spin forwards and backwards, if you start with a wheeled system when learning to test out moving the front wheels via its servo.
+After completion, program a website host of a separate central computer that will communicate and direct the rover commands for the motors and make it controller like.
+
+Drive around your rover test rover to make sure everything is working and drive it hard to test voltage spikes and how your wiring system will handle it. (Super Important)
+
+During this testing phase I found that during quick motor direction changes voltage would spike and that caused issues in my initial design due to the motor controller only supporting a certain amount of voltage that is normal at baseline but when it surged during those spikes it would kill it. 
+
+
+After you are confident in your software and hardware systems, start work on preperation for swapping to a tracked system. I personally am redesigning the system I initially designed due to needs/wants with the project and as my old design was going to have issues driving in many environments. 
+
+Proceeding past that 3d print and fully construct your rover body. Test out track drive systems without Motors installed. This is the time to commit to a design so if you don’t like it now is the time to change it. (Speaking of the main body addons, track/wheel replacements are completely fine).
+
+Install your old hardware system from the test rover on to the main machine, or you can replace parts with new/different parts but document the change and why. In my case I had to switch to a much heavier motor controller due to the spikes in voltage needed to be less than what the driver can withstand so I can have a safer operating system. 
+
+Start training for the ML algorithm for the rovers autonomous driving and obstacle avoidance. For this project I am streaming all the data back to a central computer in which the central computer will take in all the perspectives layer an AI depth estimation system over the camera in which the ML algo will determine the path to take and based on that decision will send directions to the rover hopefully achieving a smooth driving system. 
+
+Start to CAD a holder and design part for the SLAM Mapping system on the rover. For this we will need to protect the LIDAR and Smart servo via securing it is a way that allows for free range of motion and uninterrupted mapping. This criteria will most likely lead us to situating this design on top of the rover. 
+
+Start testing on the lidar system first stationary to get calculations down and the software UI side for the lidar situated. Then we need to progress to rover testing via situating the design into the rovers system and integrating altimeter data ect speed direction and angle to add into the calculating for the 3d mapping. 
+
+After all devices undergo testing separately add them all in and test the full system at once and record notes on any issues navigating, moving, mapping, or communicating. Go back to the board and brainstorm/research fixes for the lack of whatever you see. It will most likely be a software issue but hardware problems can emerge. 
+
+After you are comfortable with the design, start to test in different environments and map in different areas. Fine tune any issues to try to resolve them easily and efficiently. Ask for advice from engineers or professionals about what could possibly be improved. At this point the design should be pretty late stage and working. 
+
+ Make sure your design is to the tea of what you want. Make sure all systems work and the rover is functioning properly. If they are not, go back a step or two and retry the design. If you are happy with the product then go all the way back to step 4 when you order the parts and replicate the same drone and there will be bugs to fix along the way but as you have much more experience at this point the production should go faster. 
+
+After all of this make sure communication is seamless between the rovers and then make as many as you would like and start mapping and recording data! The swarm is the hardest part about the whole process with swarms effectively being an extremely difficult concept due to these hardware and software knowledge limitations. But after they start working take them everywhere navigating and mapping everything!
+
+At this point you are pretty much done but it is still possible for you to upgrade these. Turning these systems into heterogeneous systems is a far reaching goal. It would allow for possible soil sampling drones, HDC (high Definition Cameras) and even alien warning systems. But in all seriousness it is extremely important your drones are as robust and independent as possible at this point as it is reaching the point where effective autonomous navigation is one of if not the most important thing you can do. 
+
+
 ## Data Anylisis/Plan
 
 Data Analysis Plan 							Name: ________________________________
@@ -2988,10 +2993,6 @@ Mean map error
 
 
 These statistics will test us the most by far about the rover and how possible changes could derasitcally improve/destroy the rover.
-
-
-
-
 
 
 ## Research/Engineering Proposal

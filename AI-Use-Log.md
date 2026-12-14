@@ -38,6 +38,7 @@ Every other code file in the project was written by me without AI and says so in
 | 2026 | Git AI in my editor | Wrote some of the git commit messages. | Commit history |
 | Oct 2026 | Depth Anything V2 Small (pretrained model) | Used as a tool to estimate depth from the camera for obstacle avoidance. | Scrapped |
 | Dec 8, 2026 | Claude (Anthropic), Claude Code | ISEF AI compliance review. See below. | This log and the code headers |
+| Dec 14, 2026 | Claude (Anthropic), Claude Code | Review of what my project is missing, and putting `Rational.md` in assignment order. See below. | Advice only, and the order of `Rational.md` |
 
 ## Claude compliance review: December 8, 2026
 
@@ -57,6 +58,38 @@ Prompts I gave Claude:
 4. Shared my rationale and procedure assignments and my logbook to explain why the writing style changes.
 5. "Check again where I stand for AI guidelines"
 6. Fix the `Object-Detection-test.py` header, add headers to the other files, fill in this log with the files ranked by AI use, and record that I used Claude for compliance.
+
+## Claude project review: December 14, 2026
+
+I asked Claude (Anthropic, 2026) what is lacking in my project that could be better. Claude read my GitHub repository, including my imported assignments and my simulation plan, and listed the gaps below. These are suggestions only. I decide what to change and do the work myself.
+
+Claude also put the sections of `Rational.md` in assignment order (#2, #3, #4, #5, #6, #7, Data Analysis Plan, Research/Engineering Proposal). Claude only moved whole sections. It did not change, add, or remove any of my writing.
+
+Prompts I gave Claude:
+
+1. "What is lacking in my project that could be better?"
+2. "Add this into the AI use disclaimer md file but reorganize the rational without changing any writing just put the stuff into order."
+
+<details>
+<summary>Claude's review (AI-generated, Claude, Anthropic, 2026)</summary>
+
+> **AI response: Claude (Anthropic, 2026)**
+>
+> The biggest gap is test data. Nothing has been measured yet, and engineering projects are judged mostly on testing the design against its criteria.
+>
+> 1. **No test results yet.** The Data Analysis Plan lists good measures (runtime, speed, % of area mapped, interventions, recovery success), but there are no data tables or results. Start one real test log now, even with one rover. Each run gets the date, the conditions, and the numbers.
+> 2. **The claim is bigger than the hardware.** The goal is a mixed swarm that beats a single rover, but there is one rover. Make the simulation the core: measure the real rover's speed, battery life, and lidar range, put those numbers into the simulation, and compare 1 vs. 2 vs. 4 rovers on % mapped over time and on what happens when a rover fails.
+> 3. **The design criteria have no target numbers.** Set pass/fail targets before testing, for example cost per rover, % of a test area mapped in a set time, rescues per 15 minutes of driving, and time to choose a new leader after the old one fails. The hypothesis field in #5 is empty.
+> 4. **The Health Score code is a placeholder.** Network status is random, variables are not defined, and the scoring functions do not return anything. Finish it in the simulation and test it by making things fail on purpose: kill the leader, drain a battery, drop the signal.
+> 5. **No comparison baseline.** Compare frontier exploration against random driving, 1 rover against many, or a map driven by hand as the "true" map.
+> 6. **The paperwork is hard to follow.** `Rational.md` holds every assignment with the rubric text and is about 3,500 lines long. Give the repo a short Research Plan page with the question, design criteria, procedure, data, and results. Keep dated logbook entries going, since the Google logbook stops at Oct 5.
+> 7. **AI compliance.** `Simulation/sim.py` needs an AI header before it is committed, and `RC Website/index.html` needs a row in this log.
+>
+> Smaller gaps: the procedure has no disposal and clean-up steps (LiPo disposal, failed prints), and the statistics plan should pick a number of trials and say which average and spread will be reported.
+>
+> If only two things get done before February: connect the simulation to measurements from the real rover, and collect data against target numbers.
+
+</details>
 
 ## Prompt log
 
